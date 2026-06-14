@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offcut Marketplace</title>
+    <!-- CSS Fonts import -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons client -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["'Plus Jakarta Sans'", "ui-sans-serif", "system-ui", "sans-serif"],
+              serif: ["'Playfair Display'", "Georgia", "serif"],
+              mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
+            },
+            colors: {
+              brand: {
+                cream: "#FDFCF9",
+                charcoal: "#1A1A1A",
+                olive: "#5C6255",
+                rust: "#7A7A75",
+                stone: "rgba(26, 26, 26, 0.1)",
+                muted: "#7A7A75",
+                body: "#4A4A45"
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Inline extra layout metrics, scrollbars, and keyframes animations -->
+    <style>
+      body {
+        background-color: #FDFCF9; /* brand-cream */
+        color: #1A1A1A; /* brand-charcoal */
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      ::selection {
+        background-color: #5C6255; /* brand-olive */
+        color: #ffffff;
+      }
+      /* Animation definitions */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes pulseSubtle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.85; }
+      }
+      .animate-pulse-subtle {
+        animation: pulseSubtle 2s infinite ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col justify-between selection:bg-brand-olive selection:text-white bg-[#FDFCF9] text-[#1A1A1A]">
+    
+    <!-- STICKY HEADER NAVIGATION -->
+    <header class="sticky top-0 z-50 w-full bg-[#FDFCF9]/90 backdrop-blur-md border-b border-[#1A1A1A]/10 px-6 md:px-12 py-6">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo Block -->
+        <button 
+          id="nav-logo-btn"
+          class="flex items-center space-x-2 group hover:opacity-90 transition-all cursor-pointer bg-transparent border-0 p-0 text-left"
+        >
+          <div class="bg-[#1A1A1A] text-[#FDFCF9] p-1 rounded flex items-center justify-center transition-transform group-hover:scale-105 duration-300">
+            <i data-lucide="leaf" class="w-4.5 h-4.5 text-[#FDFCF9]"></i>
+          </div>
+          <span class="font-sans text-xl tracking-tighter font-black uppercase text-[#1A1A1A]">
+            OFF/CUT<span class="text-[#7A7A75]">.IO</span>
+          </span>
+        </button>
+
+        <!-- Toggle navigation and CTA -->
+        <div class="flex items-center space-x-3 md:space-x-4">
+          <button
+            id="toggle-view-btn"
+            class="flex items-center space-x-1.5 text-[10px] uppercase tracking-[0.15em] font-bold px-3.5 py-1.5 border transition-all cursor-pointer text-[#7A7A75] border-[#1A1A1A]/10 hover:border-[#1A1A1A] hover:text-[#1A1A1A] bg-transparent"
+          >
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#5C6255]"></i>
+            <span id="toggle-view-text">Admin View</span>
+          </button>
+
+          <a
+            href="#waitlist"
+            id="cta-join-nav"
+            class="hidden sm:inline-flex items-center space-x-1 text-[10px] uppercase tracking-[0.15em] font-bold bg-[#1A1A1A] text-[#FDFCF9] hover:bg-[#5C6255] px-4 py-2 transition-all duration-300"
+          >
+            <span>Join Waitlist</span>
+            <i data-lucide="arrow-right" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow">
+      
+      <!-- ==================== VIEW 1: HOME/LANDING PAGE ==================== -->
+      <div id="home-view" class="animate-fade-in">
+        
+        <!-- HIGH-FASHION TICKER -->
+        <div class="bg-zinc-100 py-3 px-6 font-mono text-[9px] uppercase tracking-[0.25em] text-center text-zinc-500 border-b border-[#1A1A1A]/5 flex items-center justify-center space-x-4">
+          <span>Active Deadstocks: <b class="text-zinc-800">420 m</b></span>
+          <span>•</span>
+          <span>Carbon Prevented: <b class="text-zinc-800">-4.2 Tons</b></span>
+          <span>•</span>
+          <span>Makers Invited: <b id="ticker-makers-count" class="text-zinc-800">46</b></span>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden py-16 md:py-24 px-6 md:px-12 border-b border-[#1A1A1A]/10 bg-[#FDFCF9]" id="waitlist">
+          <!-- Background decorative mesh blueprint -->
+          <div class="absolute inset-0 opacity-[0.02] pointer-events-none">
+            <svg width="100%" height="100%">
+              <defs>
+                <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="1" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+          </div>
+
+          <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Subtitle badge -->
+            <div class="inline-flex items-center space-x-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#7A7A75] mb-6">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-balance"></i>
+              <span>Circular Ecosystem Registration</span>
+            </div>
+
+            <!-- Stylized Heading -->
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-[84px] leading-[0.9] tracking-tighter mb-8 text-[#1A1A1A]" id="hero-heading">
+              Heritage Cutoffs.<br class="hidden md:inline" />
+              <span class="italic font-normal text-[#7A7A75]">Everyday Deadstock.</span>
+            </h1>
+
+            <!-- Paragraph Description -->
+            <p class="text-base sm:text-lg text-[#4A4A45] leading-relaxed max-w-2xl mx-auto mb-8 font-light">
+              Turn your studio’s leftover fabric cuts, salvage leather pieces, and unused rolls into cash. Offcut.io connects Nigerian fashion brands, tailors, and crafters to buy, sell, and source the materials that deserve a second life.
+            </p>
+
+            <!-- Editorial Hero Image Box -->
+            <div class="my-12 max-w-2xl mx-auto border border-[#1A1A1A]/15 p-2 bg-white rounded-none shadow-sm">
+              <div class="relative aspect-[16/9] overflow-hidden bg-zinc-100 border border-[#1A1A1A]/5">
+                <img
+                  src="hero_leather_1781377590965.jpg"
+                  alt="Premium raw luxury leather remnants and heritage offcuts"
+                  referrerPolicy="no-referrer"
+                  class="w-full h-full object-cover grayscale contrast-[1.05] hover:scale-105 transition-transform duration-700"
+                />
+                <!-- Credit overlay tag -->
+                <div class="absolute bottom-2 right-2 bg-[#1A1A1A]/75 px-2 py-0.5 text-[8px] tracking-[0.25em] text-white font-mono uppercase">
+                  Batch #N-46 / Pure Leather cuts
+                </div>
+              </div>
+            </div>
+
+            <!-- Lead captures Waitlist form in elegant off-white box -->
+            <div class="bg-[#FCFBF9] rounded-none p-6 sm:p-10 border border-[#1A1A1A]/10 max-w-2xl mx-auto text-left shadow-sm">
+              <!-- Form description -->
+              <div class="border-b border-[#1A1A1A]/10 pb-6 mb-8 text-center sm:text-left">
+                <h3 class="font-serif text-2xl tracking-tight text-[#1A1A1A] mb-2">
+                  Notify Me
+                </h3>
+                <p class="text-xs text-[#4A4A45] font-light leading-relaxed">
+                  Join our exclusive alert list. Be the first to know when luxury traditional remnants (Adire, Aso-Oke, leather cutoffs) and premium global deadstock rolls are released. Custom sourced for creative makers, fashion designers, and local craft designers.
+                </p>
+              </div>
+
+              <form id="waitlist-form" class="space-y-8">
+                <!-- Role button segment picker -->
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] font-bold text-[#7A7A75] mb-4">
+                    Sourcing Segment
+                  </label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button
+                      type="button"
+                      data-role="Fashion Designer"
+                      class="role-picker-btn px-3 py-2.5 text-[10px] uppercase font-bold tracking-wider border rounded-none transition-all text-center cursor-pointer bg-transparent text-[#1A1A1A]/60 border-[#1A1A1A]/10 hover:border-brand-charcoal hover:text-brand-charcoal"
+                    >
+                      Fashion
+                    </button>
+                    <button
+                      type="button"
+                      data-role="DIYer / Crafter"
+                      class="role-picker-btn px-3 py-2.5 text-[10px] uppercase font-bold tracking-wider border rounded-none transition-all text-center cursor-pointer bg-[#1A1A1A] text-white border-[#1A1A1A]"
+                    >
+                      DIY / Craft
+                    </button>
+                    <button
+                      type="button"
+                      data-role="Material Supplier"
+                      class="role-picker-btn px-3 py-2.5 text-[10px] uppercase font-bold tracking-wider border rounded-none transition-all text-center cursor-pointer bg-transparent text-[#1A1A1A]/60 border-[#1A1A1A]/10 hover:border-brand-charcoal hover:text-brand-charcoal"
+                    >
+                      Supplier
+                    </button>
+                    <button
+                      type="button"
+                      data-role="Studio / Business"
+                      class="role-picker-btn px-3 py-2.5 text-[10px] uppercase font-bold tracking-wider border rounded-none transition-all text-center cursor-pointer bg-transparent text-[#1A1A1A]/60 border-[#1A1A1A]/10 hover:border-brand-charcoal hover:text-brand-charcoal"
+                    >
+                      Studio
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Input email and notify inline button -->
+                <div>
+                  <label for="email" class="block text-[10px] uppercase tracking-[0.2em] font-bold text-[#7A7A75] mb-3">
+                    Makers & Designers Notification Email
+                  </label>
+                  <div class="flex border-b border-[#1A1A1A]/35 pb-2.5">
+                    <input
+                      type="email"
+                      id="email"
+                      required
+                      placeholder="name@studio.com"
+                      class="flex-grow bg-transparent text-base md:text-lg italic font-serif placeholder:opacity-30 focus:outline-none text-[#1A1A1A]"
+                    />
+                    <button
+                      type="submit"
+                      id="submit-waitlist-btn"
+                      class="uppercase text-[11px] font-bold tracking-[0.2em] pl-4 cursor-pointer hover:text-[#5C6255] transition-colors flex items-center gap-1.5 shrink-0 animate-pulse-subtle"
+                    >
+                      <span>Notify Me</span>
+                      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Scrap Materials interest Desired text area -->
+                <div>
+                  <label for="notes" class="block text-[10px] uppercase tracking-[0.2em] font-bold text-[#7A7A75] mb-2 uppercase">
+                    Residual Materials Desired / To Sell (Optional)
+                  </label>
+                  <textarea
+                    id="notes"
+                    rows="2"
+                    placeholder="E.g., handwoven Aso-Oke strips, hand-dyed Adire cotton scraps, vintage Ankara wax print surplus, or imported deadstock linen & wool rolls..."
+                    class="w-full p-3 rounded-none border border-[#1A1A1A]/10 bg-transparent text-xs text-[#1A1A1A] placeholder:opacity-30 focus:outline-none focus:ring-1 focus:ring-brand-charcoal"
+                  ></textarea>
+                </div>
+
+                <!-- Status element box dynamically toggled from script -->
+                <div id="waitlist-response-alert" class="hidden p-3.5 rounded-none flex items-start space-x-3 text-xs">
+                  <i id="alert-icon-success" data-lucide="check-circle" class="w-4 h-4 shrink-0 text-emerald-700 hidden"></i>
+                  <i id="alert-icon-error" data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-red-700 hidden"></i>
+                  <div>
+                    <span id="alert-title" class="font-bold block uppercase tracking-wider text-[9px]"></span>
+                    <span id="alert-text" class="opacity-90"></span>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Registered count feedback indicators -->
+            <div class="mt-10 flex items-center justify-center space-x-6 text-[10px] text-[#7A7A75] uppercase tracking-[0.25em] font-bold">
+              <div class="flex items-center space-x-2 bg-transparent">
+                <i data-lucide="users" class="w-3.5 h-3.5 text-[#1A1A1A] opacity-40"></i>
+                <span>
+                  <span id="hero-makers-count">46</span> Makers Registered
+                </span>
+              </div>
+              <span>•</span>
+              <div class="flex items-center space-x-2 bg-transparent">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-[#1A1A1A] opacity-40"></i>
+                <span>Circular Integrity Active</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VALUE PROPOSITION SECTIONS -->
+        <section class="py-20 md:py-24 px-6 md:px-12 bg-zinc-50 border-b border-[#1A1A1A]/10" id="about">
+          <div class="max-w-7xl mx-auto">
+            <!-- Category Header Title -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 border-b border-[#1A1A1A]/10 pb-10">
+              <div class="max-w-xl">
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7A7A75] font-bold block mb-4">
+                  Circular Sourcing Stewardship
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl tracking-tighter leading-none text-[#1A1A1A]">
+                  A Smarter Way to Recycle Luxury.
+                </h2>
+              </div>
+              <p class="mt-4 md:mt-0 text-[#4A4A45] text-base max-w-sm leading-relaxed font-light">
+                Employing modern coordination to bring high fashion residues, surplus deadstock bolts, and makers closer than ever.
+              </p>
+            </div>
+
+            <!-- 3 Column Bento grid values -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- Grid column 1 -->
+              <div class="bg-white hover:bg-[#FDFCF9]/60 p-8 rounded-none border border-[#1A1A1A]/10 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <span class="font-serif text-4xl font-normal opacity-25 text-[#1A1A1A]">01</span>
+                    <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[#4A4A45] bg-zinc-100 px-3 py-1 rounded-none">
+                      Heritage & Imports
+                    </span>
+                  </div>
+                  <h3 class="text-base font-bold uppercase tracking-widest text-[#1A1A1A] mb-2">
+                    Indigenous & Imported
+                  </h3>
+                  <h4 class="text-xs font-mono text-[#7A7A75] font-semibold mb-4 tracking-tight">
+                    Adire, Aso-Oke, Leather & Silk
+                  </h4>
+                  <p class="text-sm text-[#4A4A45] leading-relaxed font-light font-sans">
+                    Access premium traditional handloom cuts—including genuine hand-dyed Abeokuta Adire, Iseyin Aso-Oke strips, and Kano tanned leather remnants side-by-side with imported European linens, exquisite Japanese denims, and bespoke luxury surplus fabrics.
+                  </p>
+                </div>
+                <div class="mt-8 pt-6 border-t border-[#1A1A1A]/5 flex items-center justify-between text-[10px] uppercase tracking-widest font-bold text-[#7A7A75] group-hover:text-[#1A1A1A] transition-colors">
+                  <span>Loop Guidelines</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#5C6255]"></i>
+                </div>
+              </div>
+
+              <!-- Grid column 2 -->
+              <div class="bg-white hover:bg-[#FDFCF9]/60 p-8 rounded-none border border-[#1A1A1A]/10 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <span class="font-serif text-4xl font-normal opacity-25 text-[#1A1A1A]">02</span>
+                    <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[#4A4A45] bg-zinc-100 px-3 py-1 rounded-none">
+                      Circular Stewardship
+                    </span>
+                  </div>
+                  <h3 class="text-base font-bold uppercase tracking-widest text-[#1A1A1A] mb-2">
+                    Waste Redirection
+                  </h3>
+                  <h4 class="text-xs font-mono text-[#7A7A75] font-semibold mb-4 tracking-tight">
+                    Saving Masterpieces from Landfill
+                  </h4>
+                  <p class="text-sm text-[#4A4A45] leading-relaxed font-light font-sans">
+                    Textile manufacturing yields high volumes of salvage residues. By curating premium 'offcuts', unused weavers' thread margins, and atelier deadstocks, we redirect active yardages straight onto the tables of pioneering designers.
+                  </p>
+                </div>
+                <div class="mt-8 pt-6 border-t border-[#1A1A1A]/5 flex items-center justify-between text-[10px] uppercase tracking-widest font-bold text-[#7A7A75] group-hover:text-[#1A1A1A] transition-colors">
+                  <span>Loop Guidelines</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#5C6255]"></i>
+                </div>
+              </div>
+
+              <!-- Grid column 3 -->
+              <div class="bg-white hover:bg-[#FDFCF9]/60 p-8 rounded-none border border-[#1A1A1A]/10 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <span class="font-serif text-4xl font-normal opacity-25 text-[#1A1A1A]">03</span>
+                    <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[#4A4A45] bg-zinc-100 px-3 py-1 rounded-none">
+                      No MOQ Barrier
+                    </span>
+                  </div>
+                  <h3 class="text-base font-bold uppercase tracking-widest text-[#1A1A1A] mb-2">
+                    Empowered Access
+                  </h3>
+                  <h4 class="text-xs font-mono text-[#7A7A75] font-semibold mb-4 tracking-tight">
+                    Zero MOQ Sourcing Safeguard
+                  </h4>
+                  <p class="text-sm text-[#4A4A45] leading-relaxed font-light font-sans">
+                    Industrial textile mills enforce immense volume minimums. Offcut.io breaks down minimum order quantity barriers, enabling independent African designers, local apprentices, and craft creators to buy single-yard scrap bundles.
+                  </p>
+                </div>
+                <div class="mt-8 pt-6 border-t border-[#1A1A1A]/5 flex items-center justify-between text-[10px] uppercase tracking-widest font-bold text-[#7A7A75] group-hover:text-[#1A1A1A] transition-colors">
+                  <span>Loop Guidelines</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#5C6255]"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Label banner metrics CTA -->
+            <div class="mt-12 p-8 bg-[#1A1A1A] text-[#FDFCF9] rounded-none relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="relative z-10 max-w-lg text-center md:text-left">
+                <div class="inline-flex items-center space-x-1 border border-white/20 px-2.5 py-0.5 rounded-none text-[10px] font-mono text-zinc-400 mb-3">
+                  <i data-lucide="globe" class="w-3 h-3 text-[#A7C080]"></i>
+                  <span>Global Circulate Metrics</span>
+                </div>
+                <h4 class="font-serif text-xl sm:text-2xl font-normal text-white mb-2">
+                  Are you an institutional mill or label?
+                </h4>
+                <p class="text-xs text-white/70 font-light leading-relaxed">
+                  Unlock residual value streams and make circular commitments count. List your high-quality salvage remnants and unused rolls to avoid chemical landfill incineration.
+                </p>
+              </div>
+              <div class="relative z-10 shrink-0 flex items-center gap-3">
+                <a 
+                  href="#waitlist" 
+                  id="cta-valueprops-learn"
+                  class="bg-[#FDFCF9] text-[#1A1A1A] hover:bg-zinc-200 px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-widest transition-all duration-200"
+                >
+                  List Deadstocks
+                </a>
+              </div>
+            </div>
+
+            <!-- Maker Knowledge Loop / FAQ Section -->
+            <div class="mt-20 border-t border-[#1A1A1A]/10 pt-16">
+              <div class="max-w-3xl mx-auto">
+                <div class="text-center md:text-left mb-12">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7A7A75] font-bold block mb-3">
+                    Maker Knowledge Loop
+                  </span>
+                  <h3 class="font-serif text-2xl sm:text-4xl tracking-tighter text-[#1A1A1A]">
+                    Frequently Answered Queries
+                  </h3>
+                  <p class="text-xs text-[#4A4A45] mt-2 font-light">
+                    An open registry resolving fabric standards, production origins, and logistics.
+                  </p>
+                </div>
+
+                <div class="space-y-4" id="faq-accordion-group">
+                  <!-- FAQ Item 1 -->
+                  <div class="border-b border-[#1A1A1A]/10 pb-4">
+                    <button
+                      type="button"
+                      class="faq-trigger-btn w-full flex items-center justify-between py-4 text-left font-sans text-sm font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#5C6255] transition-colors focus:outline-none"
+                      data-target="faq-answer-1"
+                    >
+                      <span class="flex items-center space-x-3">
+                        <span class="font-mono text-[10px] text-[#7A7A75]">01 /</span>
+                        <span>How is remnant fabric quality verified?</span>
+                      </span>
+                      <i data-lucide="plus" class="faq-icon w-4 h-4 text-[#7A7A75] transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-1" class="faq-content hidden mt-2 text-xs text-[#4A4A45] leading-relaxed font-light pl-8">
+                      Each fabric batch listed undergoes rigorous inspection. Ateliers and cooperative guilds catalog precise fiber compositions, weight per square meter (GSM), drape qualities, and any minor edge salvage margins. We assign a Grade to each parcel to eliminate surprises at your cutting tables.
+                    </div>
+                  </div>
+
+                  <!-- FAQ Item 2 -->
+                  <div class="border-b border-[#1A1A1A]/10 pb-4">
+                    <button
+                      type="button"
+                      class="faq-trigger-btn w-full flex items-center justify-between py-4 text-left font-sans text-sm font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#5C6255] transition-colors focus:outline-none"
+                      data-target="faq-answer-2"
+                    >
+                      <span class="flex items-center space-x-3">
+                        <span class="font-mono text-[10px] text-[#7A7A75]">02 /</span>
+                        <span>Where do traditional residuals and deadstocks originate?</span>
+                      </span>
+                      <i data-lucide="plus" class="faq-icon w-4 h-4 text-[#7A7A75] transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-2" class="faq-content hidden mt-2 text-xs text-[#4A4A45] leading-relaxed font-light pl-8">
+                      We secure leftover materials directly from top-tier conscious design studios, artisan weaving guilds (such as Aseyori in Iseyin and Abeokuta dye pits), and custom garment factories across regional apparel production hubs. We act as a certified custody bridge redirecting waste.
+                    </div>
+                  </div>
+
+                  <!-- FAQ Item 3 -->
+                  <div class="border-b border-[#1A1A1A]/10 pb-4">
+                    <button
+                      type="button"
+                      class="faq-trigger-btn w-full flex items-center justify-between py-4 text-left font-sans text-sm font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#5C6255] transition-colors focus:outline-none"
+                      data-target="faq-answer-3"
+                    >
+                      <span class="flex items-center space-x-3">
+                        <span class="font-mono text-[10px] text-[#7A7A75]">03 /</span>
+                        <span>How are small batch logistics and shipping handled?</span>
+                      </span>
+                      <i data-lucide="plus" class="faq-icon w-4 h-4 text-[#7A7A75] transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-3" class="faq-content hidden mt-2 text-xs text-[#4A4A45] leading-relaxed font-light pl-8">
+                      Orders are grouped by batch drop and shipped directly to your design studio or maker workspace. We partner with specialized couriers to guarantee reliable, low-carbon delivery options across Lagos, Abuja, Accra, and key global developer centers.
+                    </div>
+                  </div>
+
+                  <!-- FAQ Item 4 -->
+                  <div class="border-b border-[#1A1A1A]/10 pb-4">
+                    <button
+                      type="button"
+                      class="faq-trigger-btn w-full flex items-center justify-between py-4 text-left font-sans text-sm font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#5C6255] transition-colors focus:outline-none"
+                      data-target="faq-answer-4"
+                    >
+                      <span class="flex items-center space-x-3">
+                        <span class="font-mono text-[10px] text-[#7A7A75]">04 /</span>
+                        <span>Are there any MOQ restrictions or enrollment costs?</span>
+                      </span>
+                      <i data-lucide="plus" class="faq-icon w-4 h-4 text-[#7A7A75] transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-4" class="faq-content hidden mt-2 text-xs text-[#4A4A45] leading-relaxed font-light pl-8">
+                      No. Offcut was built to liberate creative makers from monolithic minimum-order-quantities (MOQs). Ateliers and crafters can purchase individual meters, custom yard packages, or single leather scrap bundles without subscription fees.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LIFECYCLE SCHEMATIC (DARK ACCENT SECTION) -->
+        <section class="py-20 md:py-24 px-6 md:px-12 bg-zinc-900 border-b border-white/5 relative text-white">
+          <div class="absolute inset-0 bg-gradient-to-b from-[#1C1C1b] to-[#121211] pointer-events-none"></div>
+
+          <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+              <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 block mb-4">
+                Ecosystem Lifecycle Sequence
+              </span>
+              <h2 class="font-serif text-3xl sm:text-5xl tracking-tighter leading-none text-white">
+                Closing the Loop, Thread by Thread.
+              </h2>
+              <p class="mt-4 text-xs font-mono text-white/45 uppercase tracking-wider">
+                An authenticated digital registry resolving fashion's waste hurdle.
+              </p>
+            </div>
+
+            <!-- Steps life grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <!-- Step 1 -->
+              <div class="relative group">
+                <div class="hidden md:block absolute top-12 left-1/2 w-full h-[1px] bg-white/10 pointer-events-none z-0"></div>
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-none transition-all duration-300 relative z-10 flex flex-col justify-between min-h-[220px]">
+                  <div>
+                    <div class="flex items-center justify-between mb-5">
+                      <span class="font-serif text-3xl font-normal opacity-30 text-white group-hover:text-[#7A7A75] transition-colors">
+                        01
+                      </span>
+                      <div class="w-8 h-8 rounded-none bg-white/10 flex items-center justify-center border border-white/10">
+                        <!-- Custom inline SVG layers icon -->
+                        <svg class="w-5 h-5 text-brand-rust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                          <polyline points="2 17 12 22 22 17" />
+                          <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-[#FDFCF9] mb-1.5 group-hover:text-zinc-300 transition-colors">
+                      Discover Salvaging
+                    </h3>
+                    <div class="text-[9px] font-mono uppercase text-[#A7C080] tracking-widest mb-3">
+                      Waste Capture
+                    </div>
+                  </div>
+                  <p class="text-xs text-zinc-400 leading-relaxed font-light mt-auto">
+                    Fashion houses list premium remnants, unused production bolts, and fabric scraps that would normally undergo chemical incineration or sit idle in vaults.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="relative group">
+                <div class="hidden md:block absolute top-12 left-1/2 w-full h-[1px] bg-white/10 pointer-events-none z-0"></div>
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-none transition-all duration-300 relative z-10 flex flex-col justify-between min-h-[220px]">
+                  <div>
+                    <div class="flex items-center justify-between mb-5">
+                      <span class="font-serif text-3xl font-normal opacity-30 text-white group-hover:text-[#7A7A75] transition-colors">
+                        02
+                      </span>
+                      <div class="w-8 h-8 rounded-none bg-white/10 flex items-center justify-center border border-white/10">
+                        <i data-lucide="eye" class="w-5 h-5 text-[#5C6255]"></i>
+                      </div>
+                    </div>
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-[#FDFCF9] mb-1.5 group-hover:text-zinc-300 transition-colors">
+                      Curate & Catalog
+                    </h3>
+                    <div class="text-[9px] font-mono uppercase text-[#A7C080] tracking-widest mb-3">
+                      Digital Passport
+                    </div>
+                  </div>
+                  <p class="text-xs text-zinc-400 leading-relaxed font-light mt-auto">
+                    We index precise fiber contents, weight, yardage details, and source origins so users buy authenticated premium materials with confidence.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="relative group">
+                <div class="hidden md:block absolute top-12 left-1/2 w-full h-[1px] bg-white/10 pointer-events-none z-0"></div>
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-none transition-all duration-300 relative z-10 flex flex-col justify-between min-h-[220px]">
+                  <div>
+                    <div class="flex items-center justify-between mb-5">
+                      <span class="font-serif text-3xl font-normal opacity-30 text-white group-hover:text-[#7A7A75] transition-colors">
+                        03
+                      </span>
+                      <div class="w-8 h-8 rounded-none bg-white/10 flex items-center justify-center border border-white/10">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-zinc-400"></i>
+                      </div>
+                    </div>
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-[#FDFCF9] mb-1.5 group-hover:text-zinc-300 transition-colors">
+                      Procure Small Batches
+                    </h3>
+                    <div class="text-[9px] font-mono uppercase text-[#A7C080] tracking-widest mb-3">
+                      Zero MOQ Limit
+                    </div>
+                  </div>
+                  <p class="text-xs text-zinc-400 leading-relaxed font-light mt-auto">
+                    Makers, crafters, and boutique ateliers buy exact dimensions needed—down to scrap kilograms and single meters—unshackled from large industrial quotas.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="relative group">
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-none transition-all duration-300 relative z-10 flex flex-col justify-between min-h-[220px]">
+                  <div>
+                    <div class="flex items-center justify-between mb-5">
+                      <span class="font-serif text-3xl font-normal opacity-30 text-white group-hover:text-[#7A7A75] transition-colors">
+                        04
+                      </span>
+                      <div class="w-8 h-8 rounded-none bg-white/10 flex items-center justify-center border border-white/10">
+                        <i data-lucide="heart-handshake" class="w-5 h-5 text-[#5C6255]"></i>
+                      </div>
+                    </div>
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-[#FDFCF9] mb-1.5 group-hover:text-zinc-300 transition-colors">
+                      Craft with Conscience
+                    </h3>
+                    <div class="text-[9px] font-mono uppercase text-[#A7C080] tracking-widest mb-3">
+                      Circular Impact
+                    </div>
+                  </div>
+                  <p class="text-xs text-zinc-400 leading-relaxed font-light mt-auto">
+                    Finished creations enter the market with a low-impact tag. Every yard recycled saves ~2,400 gallons of clean water and keeps waste offline.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lagos validation testimonial card -->
+            <div class="mt-12 bg-white/5 border border-white/10 p-6 sm:p-8 rounded-none flex flex-col sm:flex-row items-center gap-6 justify-between">
+              <div class="flex items-start space-x-3 max-w-xl">
+                <span class="text-3xl text-white/30 font-serif leading-none">“</span>
+                <p class="text-xs font-light text-zinc-300 italic leading-relaxed">
+                  &ldquo;Offcut.io resolves the single greatest hurdle for circular design in Lagos. Sourcing premium Adire residues or handwoven Aso-Oke warp-ends used to mean scanning chaotic piles in Balogun or traveling to Abeokuta. Now we have a curated digital registry. &rdquo; 
+                  <span class="block text-[10px] font-mono font-bold text-[#A7C080] mt-2 uppercase tracking-wide">– Studio Funmi Coker, Lagos</span>
+                </p>
+              </div>
+              <div class="shrink-0 flex items-center bg-zinc-950 px-4 py-2 border border-white/10 text-[9px] uppercase tracking-widest font-bold text-white/50">
+                <span>Verified Industry Beta</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ==================== VIEW 2: ADMIN SECURE AREA ==================== -->
+      <div id="admin-view" class="hidden animate-fade-in py-12 px-6 md:px-12 bg-[#FDFCF9]">
+        <div class="max-w-7xl mx-auto">
+          
+          <!-- Back, Title, Refresh, Export Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 border-b border-[#1A1A1A]/10 pb-6">
+            <div class="flex items-center space-x-3.5">
+              <button
+                id="admin-back-btn"
+                class="p-2 border border-[#1A1A1A]/15 bg-white text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#FDFCF9] rounded-none transition-all cursor-pointer group"
+                title="Return Home"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+              </button>
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[10px] font-bold tracking-[0.2em] text-[#7A7A75] uppercase">Secured Session Admin</span>
+                </div>
+                <h1 class="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#1A1A1A] mt-1">
+                  Waitlist Leads Hub
+                </h1>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <button
+                id="admin-refresh-btn"
+                class="px-4 py-2 bg-white hover:bg-zinc-50 border border-[#1A1A1A]/10 text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/80 rounded-none transition-all flex items-center space-x-1.5 cursor-pointer"
+              >
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="refresh-spinner-icon"></i>
+                <span>Refresh</span>
+              </button>
+              
+              <button
+                id="admin-export-btn"
+                class="px-4 py-2 bg-[#1A1A1A] hover:bg-neutral-800 text-[10px] uppercase font-bold tracking-widest text-[#FDFCF9] rounded-none transition-all flex items-center space-x-1.5 cursor-pointer"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+            <!-- KPI 1 -->
+            <div class="bg-white border border-[#1A1A1A]/10 p-6 rounded-none shadow-sm">
+              <div class="flex items-center justify-between mb-3 text-zinc-400">
+                <span class="text-[9px] uppercase tracking-[0.2em] font-bold">Total Registered</span>
+                <i data-lucide="users" class="w-4 h-4 text-[#1A1A1A]/60"></i>
+              </div>
+              <div id="stat-total-leads" class="text-3xl font-serif text-[#1A1A1A] mb-1">...</div>
+              <p class="text-[9px] text-[#5C6255] uppercase tracking-wider font-bold">circular interest</p>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-white border border-[#1A1A1A]/10 p-6 rounded-none shadow-sm">
+              <div class="flex items-center justify-between mb-3 text-[#7A7A75]">
+                <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-[#1A1A1A]/40">Designers</span>
+                <i data-lucide="award" class="w-4 h-4 text-[#7A7A75]"></i>
+              </div>
+              <div id="stat-designers" class="text-3xl font-serif text-[#1A1A1A] mb-1">...</div>
+              <p id="stat-designers-share" class="text-[9px] text-[#7A7A75] uppercase tracking-wider font-bold">0% share</p>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-white border border-[#1A1A1A]/10 p-6 rounded-none shadow-sm">
+              <div class="flex items-center justify-between mb-3 text-[#5C6255]">
+                <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-[#1A1A1A]/40">Suppliers</span>
+                <i data-lucide="layers" class="w-4 h-4 text-[#5C6255]"></i>
+              </div>
+              <div id="stat-suppliers" class="text-3xl font-serif text-[#1A1A1A] mb-1">...</div>
+              <p id="stat-suppliers-share" class="text-[9px] text-[#7A7A75] uppercase tracking-wider font-bold">0% share</p>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-white border border-[#1A1A1A]/10 p-6 rounded-none shadow-sm">
+              <div class="flex items-center justify-between mb-3 text-zinc-400">
+                <span class="text-[9px] uppercase tracking-[0.2em] font-bold">Makers / DIY</span>
+                <i data-lucide="mail" class="w-4 h-4 text-[#1A1A1A]/50"></i>
+              </div>
+              <div id="stat-makers-diy" class="text-3xl font-serif text-[#1A1A1A] mb-1">...</div>
+              <p class="text-[9px] text-[#7A7A75] uppercase tracking-wider font-bold">individual ateliers</p>
+            </div>
+          </div>
+
+          <!-- Developer Test Bench Insert leads -->
+          <div class="bg-[#FAF9F5]/60 border border-[#1A1A1A]/10 rounded-none p-6 mb-8">
+            <h3 class="text-xs uppercase tracking-[0.2em] font-bold text-[#1A1A1A] mb-1 flex items-center space-x-2">
+              <i data-lucide="plus" class="w-4 h-4 text-[#7A7A75]"></i>
+              <span>Developer Test Bench</span>
+            </h3>
+            <p class="text-[11px] text-[#7A7A75] mb-5">
+              Simulates a waitlist subscription locally for testing sandboxed database state additions and stats calculations.
+            </p>
+            
+            <form id="sandbox-insert-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+              <div>
+                <label for="test-email" class="block text-[9px] uppercase tracking-[0.15em] font-bold text-[#1A1A1A]/50 mb-1.5">
+                  Test Email
+                </label>
+                <input
+                  type="email"
+                  id="test-email"
+                  required
+                  placeholder="test-lead@modeler.com"
+                  class="w-full px-3 py-1.5 text-xs rounded-none border border-[#1A1A1A]/15 bg-white focus:outline-none"
+                />
+              </div>
+              
+              <div>
+                <label for="test-role" class="block text-[9px] uppercase tracking-[0.15em] font-bold text-[#1A1A1A]/50 mb-1.5">
+                  Category Selection
+                </label>
+                <select
+                  id="test-role"
+                  class="w-full px-3 py-1.5 text-xs rounded-none border border-[#1A1A1A]/15 bg-white focus:outline-none text-[#1A1A1A]"
+                >
+                  <option value="Fashion Designer">Fashion Designer</option>
+                  <option value="DIYer / Crafter">DIYer / Crafter</option>
+                  <option value="Material Supplier">Material Supplier</option>
+                  <option value="Studio / Business">Studio / Business</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="test-notes" class="block text-[9px] uppercase tracking-[0.15em] font-bold text-[#1A1A1A]/50 mb-1.5">
+                  Custom scrap interest
+                </label>
+                <input
+                  type="text"
+                  id="test-notes"
+                  placeholder="E.g., Adire Alabele / Aso-Oke strips / global silks"
+                  class="w-full px-3 py-1.5 text-xs rounded-none border border-[#1A1A1A]/15 bg-white focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  class="w-full px-4 py-2 bg-[#1A1A1A] hover:bg-neutral-800 text-[#FDFCF9] text-[10px] uppercase font-bold tracking-widest rounded-none transition-all flex items-center justify-center space-x-1.5 cursor-pointer h-[34px]"
+                >
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Sandbox Lead</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="sandbox-msg" class="hidden mt-3 text-xs p-2 rounded-none flex items-center space-x-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-800" id="sandbox-check-icon"></i>
+              <span id="sandbox-msg-text"></span>
+            </div>
+          </div>
+
+          <!-- Table Search and Category filter toolbar -->
+          <div class="bg-white border border-[#1A1A1A]/10 rounded-none overflow-hidden pb-4">
+            <div class="p-5 border-b border-[#1A1A1A]/10 bg-[#FAF8F5]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="relative w-full sm:w-80">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#1A1A1A]/30">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+                <input
+                  type="text"
+                  id="table-search-input"
+                  placeholder="Search email, scrap intent, or source..."
+                  class="w-full pl-9 pr-4 py-2.5 bg-white border border-[#1A1A1A]/15 text-xs rounded-none focus:outline-none placeholder:text-[#1A1A1A]/30"
+                />
+              </div>
+
+              <!-- Segment buttons -->
+              <div class="flex items-center space-x-2 shrink-0 w-full sm:w-auto">
+                <span class="text-[10px] uppercase tracking-wider font-bold text-[#1A1A1A]/50 flex items-center space-x-1 pl-1">
+                  <i data-lucide="filter" class="w-3 h-3 text-[#1A1A1A]"></i>
+                  <span>Filter:</span>
+                </span>
+                <div class="flex items-center space-x-1 bg-zinc-100 p-1 rounded-none" id="table-filter-group">
+                  <button
+                    data-filter="All"
+                    class="filter-tab-btn px-3 py-1 text-[10px] uppercase font-bold tracking-wider rounded-none transition-all cursor-pointer bg-white text-[#1A1A1A] shadow-sm"
+                  >
+                    All
+                  </button>
+                  <button
+                    data-filter="Fashion Designer"
+                    class="filter-tab-btn px-3 py-1 text-[10px] uppercase font-bold tracking-wider rounded-none transition-all cursor-pointer text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                  >
+                    Fashion
+                  </button>
+                  <button
+                    data-filter="Material Supplier"
+                    class="filter-tab-btn px-3 py-1 text-[10px] uppercase font-bold tracking-wider rounded-none transition-all cursor-pointer text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                  >
+                    Supplier
+                  </button>
+                  <button
+                    data-filter="DIYer / Crafter"
+                    class="filter-tab-btn px-3 py-1 text-[10px] uppercase font-bold tracking-wider rounded-none transition-all cursor-pointer text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                  >
+                    DIY / Craft
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lead Table layout container -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse" id="leads-table">
+                <thead>
+                  <tr class="border-b border-[#1A1A1A]/10 text-[9px] uppercase tracking-[0.15em] font-bold text-[#1A1A1A] bg-[#FCFBF7]">
+                    <th class="py-4 px-6">Subscriber Email</th>
+                    <th class="py-4 px-6">Segment / Role</th>
+                    <th class="py-4 px-6">Specific Deadstock Intent</th>
+                    <th class="py-4 px-6">Channel</th>
+                    <th class="py-4 px-6">Registered At</th>
+                    <th class="py-4 px-6 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#1A1A1A]/5 text-xs text-[#1A1A1A]/80" id="leads-table-rows">
+                  <!-- Injected from app.js dynamically -->
+                </tbody>
+              </table>
+
+              <!-- Empty state standard -->
+              <div id="table-empty-state" class="hidden py-20 text-center text-[#1A1A1A]/40 text-xs font-light">
+                No matching waitlisted makers found.
+              </div>
+            </div>
+
+            <!-- Table footer summary count -->
+            <div class="p-4 border-t border-[#1A1A1A]/10 bg-[#FAF8F5]/30 text-[10px] font-mono text-[#1A1A1A]/40 flex items-center justify-between">
+              <span id="showing-summary-text">Showing 4 of 4 subscribers</span>
+              <span>Local Database Active</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER BLOCK -->
+    <footer class="bg-[#121211] text-zinc-400 py-16 px-6 md:px-12 relative overflow-hidden border-t border-white/5">
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-white/5 pb-12 mb-12">
+          
+          <!-- Column 1: Brand description -->
+          <div class="md:col-span-2">
+            <div class="flex items-center space-x-2 mb-5">
+              <div class="bg-white text-[#1A1A1A] p-1 rounded">
+                <i data-lucide="leaf" class="w-4 h-4 text-[#1A1A1A]"></i>
+              </div>
+              <span class="font-sans text-lg font-black tracking-tighter uppercase text-white">
+                OFF/CUT<span class="text-zinc-500">.IO</span>
+              </span>
+            </div>
+            <p class="text-xs text-zinc-400 font-light max-w-sm mb-6 leading-relaxed bg-transparent">
+              A high-end marketplace ecosystem designed to coordinate the distribution of premium deadstocks, salvaged remnants, and unused yardages from luxury ateliers straight to makers.
+            </p>
+          </div>
+
+          <!-- Column 2: Navigation link lists -->
+          <div>
+            <h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-white mb-4">
+              Circular Ecosystem
+            </h4>
+            <ul class="space-y-2.5 text-[11px] font-light">
+              <li>
+                <a href="#about" class="hover:text-white transition-colors flex items-center gap-1 group">
+                  Value Propositions
+                  <i data-lucide="arrow-up-right" class="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </a>
+              </li>
+              <li>
+                <a href="#waitlist" class="hover:text-white transition-colors flex items-center gap-1 group">
+                  Early Waitlist Access
+                  <i data-lucide="arrow-up-right" class="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </a>
+              </li>
+              <li>
+                <button 
+                  id="footer-admin-link-btn"
+                  class="hover:text-white transition-colors flex items-center gap-1 group cursor-pointer text-left font-bold text-zinc-300 bg-transparent border-0 p-0"
+                >
+                  Admin Portal
+                  <i data-lucide="shield-check" class="w-3 h-3 text-[#5C6255]"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Contact & Info -->
+          <div>
+            <h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-white mb-4">
+              Partnerships
+            </h4>
+            <p class="text-xs text-zinc-400 leading-relaxed font-light mb-4">
+              For high-volume custom yardage integrations, talk to our studio directly.
+            </p>
+            <a 
+              href="mailto:partner@offcut.io" 
+              class="inline-flex items-center space-x-1.5 text-[10px] uppercase tracking-wider font-bold text-white bg-white/5 hover:bg-white/10 px-4 py-2 border border-white/10 transition-colors"
+            >
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-white"></i>
+              <span>partner@offcut.io</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Low margin credits footer row -->
+        <div class="flex flex-col sm:flex-row items-center justify-between text-[11px] text-zinc-550 font-light font-sans">
+          <div class="flex items-center space-x-1">
+            <span>&copy; <span id="footer-year">2026</span> Offcut.io. Facilitating textile sustainability.</span>
+          </div>
+
+          <div class="mt-4 sm:mt-0 flex items-center space-x-6">
+            <button 
+              id="footer-admin-btn"
+              class="hover:text-white transition-colors flex items-center space-x-1 font-bold text-zinc-400 bg-transparent border-0 p-0 uppercase tracking-widest text-[9px] cursor-pointer"
+            >
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#5C6255]"></i>
+              <span>Secure Leads Dashboard</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- INTERACTIVE APP CONTROLLER SCRIPT (ONLY TWO FILES MODULE) -->
+    <script src="app.js"></script>
+  </body>
+</html>

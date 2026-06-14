@@ -1,0 +1,6 @@
+{
+  "name": "Offcut Marketplace",
+  "description": "A digital marketplace integrating premium traditional African textile cutoffs (Adire, Aso-Oke, Ankara, Kente) with imported global deadstocks for circular fashion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
